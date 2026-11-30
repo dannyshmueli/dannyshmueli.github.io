@@ -17,8 +17,8 @@ url: https://dannyshmueli.com
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
-  trailing_index: true # Set to false to remove trailing 'index.html' from permalinks
-  trailing_html: true # Set to false to remove trailing '.html' from permalinks
+  trailing_index: false # Set to false to remove trailing 'index.html' from permalinks
+  trailing_html: false # Set to false to remove trailing '.html' from permalinks
 
 # Directory
 source_dir: source
@@ -29,6 +29,10 @@ category_dir: categories
 code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
+  - "2014/**"
+  - "2021/09/05/transition-to-product-management/**"
+  - "2023/04/03/**"
+  - "blog/**"
 
 # Writing
 new_post_name: :title.md # File name of new posts
@@ -104,3 +108,12 @@ deploy:
   type: git
   repo: https://github.com/dannyshmueli/dannyshmueli.github.io.git
   branch: gh-pages
+
+# Sitemap (hexo-generator-sitemap). Pretty permalinks only; alias stubs are skip_render.
+sitemap:
+  path:
+    - sitemap.xml
+    - sitemap.txt
+  rel: false
+  tags: true
+  categories: true
