@@ -1,5 +1,5 @@
 ---
-title: "Moving agents off API keys: what plugin submissions taught me"
+title: "Moving agents off API keys: why OAuth and MCP matter today"
 date: 2026-12-19 10:00:00
 tags:
   - ai-agents
@@ -11,52 +11,54 @@ tags:
 categories:
   - ai
   - product-management
-excerpt: "After PostHog's December attack took 329 AI provider keys sent in plain text, I moved Agent Analytics agents to hosted MCP and scoped OAuth. Submitting to Muse, Grok Bot, and Instinct showed me what agents and reviewers need from that setup."
+excerpt: "Static API keys pasted into agent chats and traces turn into expensive cleanup when they leak. Here is why products are moving to hosted MCP with scoped OAuth, and what to build today before submitting to agent directories."
 index_img: /img/moving-agents-off-api-keys-plugin-submissions/hero.jpg
 banner_img: /img/moving-agents-off-api-keys-plugin-submissions/hero.jpg
 og_img: /img/moving-agents-off-api-keys-plugin-submissions/hero.jpg
 ---
 
-On December 11, [PostHog disclosed](https://posthog.com/blog/posthog-attack-dec-2026) that an attacker got into its internal systems between December 6 and December 8 and took 329 third-party AI provider keys. The keys had been sent to PostHog in plain text, in LLM traces, AI chats, and SQL queries. PostHog worked with each provider to revoke the exposed keys.
+On December 11, [PostHog disclosed](https://posthog.com/blog/posthog-attack-dec-2026) that an attacker accessed its internal systems between December 6 and December 8 and took 329 third-party AI provider keys. Those keys were not stolen from a vault. Users had sent them in plain text inside LLM traces, AI chats, and SQL queries. PostHog had to work with each provider to revoke them.
 
-A leaked key costs the owner time and money: finding where it went, revoking it, replacing it everywhere it was pasted, and paying for whatever ran on it. On December 17 I moved Agent Analytics to MCP-only for agent connections. Agents connect at `https://mcp.agentanalytics.sh/mcp`, the person signs in with Google or GitHub and approves access, and the docs tell agents: "Do not ask me for an API key." Access comes as OAuth scopes the person grants, which can be revoked.
+That incident shows the real cost of static API keys in an agent workflow. A leaked key costs the owner both time and money: hunting down every chat, config, and trace where it was pasted, revoking and rotating it, and paying for whatever ran on it before anyone noticed.
 
-I run Agent Analytics on Cloudflare, with the hosted MCP server handling OAuth sign-in and scoped grants.
+If your product connects to AI agents today, the safest default is to stop asking users to paste API keys altogether. Move agent connections to a hosted MCP endpoint backed by scoped OAuth, where a user signs in with an existing identity provider like Google or GitHub, picks the exact access level to grant, and can revoke that grant in one click. For Agent Analytics, that means connecting agents through `https://mcp.agentanalytics.sh/mcp` on Cloudflare with docs that tell agents directly: "Do not ask me for an API key."
 
-The implementation details are in [the technical post on the Agent Analytics blog](https://blog.agentanalytics.sh/blog/why-ai-agents-need-mcp-and-oauth/). What came next was getting Agent Analytics listed where agents and their users find tools.
+The implementation walkthrough is in [the technical post on the Agent Analytics blog](https://blog.agentanalytics.sh/blog/why-ai-agents-need-mcp-and-oauth/). The harder part starts once OAuth works: making that connection hold up across real agent platforms, chat-based agents, and directory reviewers.
 
 <!-- more -->
 
 ![Moving agents off static API keys: Meta Muse, Grok Bot, and Instinct connecting through hosted MCP and scoped OAuth on Cloudflare to Agent Analytics' 39 MCP tools.](/img/moving-agents-off-api-keys-plugin-submissions/agent-auth-flow.jpg)
 
-## Meta Muse: a reviewer who has to try every tool
+## Design for scoped grants and zero-friction directory reviews
 
-Muse identifies itself with a Client ID Metadata Document (CIMD) and uses the OAuth authorization code grant with PKCE `S256`. I opened all 11 Agent Analytics scopes to Muse, with Read, Manage, Admin, or Requested by client, for all projects or one.
+Agent directories do not just read your docs; reviewers have to run your tools. Platforms like Meta Muse identify themselves with a Client ID Metadata Document (CIMD) and use the OAuth authorization code grant with PKCE `S256`. Before listing a connector, reviewers need to exercise every submitted tool on a test account without hitting email verification codes, magic links, or interactive MFA.
 
-Muse has a connector directory, and Meta reviews each connector before listing it. Reviewers need to exercise every submitted tool on a test account that doesn't depend on email codes, magic links, or interactive MFA.
+Two practical choices make that review fast and keep production data safe:
 
-So the Muse sign-in screen has a **Try with demo data** button. It opens the seeded `agentanalytics-demo` project, and all 39 registered MCP tools are callable there. The 8 write tools return synthetic responses marked `demo: true, persisted: false`, so a reviewer can call them and the shared demo data stays as it was. Demo use is not metered. Agent Analytics is submitted and waiting on Meta's review.
+- **Offer clear scope presets instead of all-or-nothing access.** Let users choose between read-only, management, admin, or client-requested scopes, and let them restrict access to a single project instead of their whole account. Scoped grants limit blast radius when something goes wrong and give cautious users a reason to connect.
+- **Put a one-click demo mode directly on the OAuth sign-in screen.** A **Try with demo data** path that opens a seeded project lets a reviewer call every registered tool right away. In Agent Analytics, all 39 MCP tools are callable against `agentanalytics-demo`, while the 8 write tools return synthetic responses marked `demo: true, persisted: false` and demo traffic stays unmetered. Reviewers can test writes without mutating shared data, and listings do not stall waiting on test credentials.
 
-## Grok Bot: keeping a listing current while it waits
+## Keep marketplace listings pinned to the current connection flow
 
-My plugin listing for the xAI plugin marketplace, [pull request #2331](https://github.com/xai-org/plugin-marketplace/pull/2331), has been open since November 29. A listing pins one commit of the plugin's source repo, so every change to how agents connect means updating that pin.
+Plugin marketplaces often pin a specific commit of your plugin's source repository rather than tracking your default branch. That is how listings work in the xAI plugin marketplace (for example, Agent Analytics' open listing in [pull request #2331](https://github.com/xai-org/plugin-marketplace/pull/2331)).
 
-I re-pinned it on December 17, and again on December 18 after the move to MCP-only, because the earlier pinned commit still had CLI and REST setup steps. Each update meant syncing with the marketplace's main branch and validating the catalog index. The PR is still waiting on review, with no maintainer comments yet.
+If you migrate from CLI or REST API-key setup to MCP-only OAuth while a marketplace PR is waiting for review, an older pinned commit will still instruct agents and reviewers to use the deprecated flow. Every time your onboarding path changes, re-pin the listing commit, sync with the marketplace's main branch, and re-validate the catalog index before a reviewer looks at it. That saves weeks of back-and-forth when your PR finally reaches the front of the queue.
 
-## Instinct: sign-in from a chat on a phone
+## Support OAuth Device Flow for agents without a browser
 
-Instinct talks to me over iMessage and has no browser callback of its own. For it I added OAuth 2.0 Device Flow. Instinct sends me a verification link and a short code, I approve on any browser, and Instinct keeps checking until I do.
+Not every agent runs inside a web app with a browser callback. Agents that live in iMessage, SMS, WhatsApp, or terminal sessions, like Instinct over iMessage, cannot receive a standard OAuth redirect.
 
-The first live test failed after I approved. The approval screen said success, but Instinct kept waiting. A pending check from another server had overwritten the approval because of an eventual-consistency race. After a fix, I connected Instinct and it worked.
+If you only support browser-redirect OAuth, chat-based agents will either break or fall back to asking the user for a static API key. Adding OAuth 2.0 Device Flow solves this cleanly: the agent sends the user a verification link and a short code, the user approves in any browser, and the agent polls until approval completes.
 
-## What submissions taught me
+One subtle bug to watch for when implementing Device Flow across distributed infrastructure is an eventual-consistency race: a pending poll hitting another edge node can overwrite a fresh approval if state transitions are not handled carefully, leaving the browser showing success while the agent waits forever. Test the full approval loop live from a real chat client before shipping.
 
-Each submission and connection checked a different part of the same setup. Muse checked sign-in and whether a reviewer could try every tool. The Grok Bot listing checked that the pinned source matched the current way agents connect. Instinct checked whether sign-in works when the agent lives in a chat.
+## What to do today
 
-When agents and reviewers are the users, the connection path, the scopes a person approves, and the demo data are part of the product. Getting them right saves setup time for users and review time for listings, and it keeps keys out of chats and traces, where a leak turns into cleanup.
+Moving off static API keys saves your users setup time, avoids expensive leak cleanup, and gets your product ready for agent directories that require OAuth anyway. Before submitting a connector anywhere, check four things:
 
-Key hygiene keeps going past OAuth. I keep a Grok Bot Page, [Post-Quantum Advice from X](https://grokbotpages.com/t/post-quantum-readiness-report/), that ranks the most influential post-quantum recommendations on X by likes and pairs each fix with a copy prompt for Grok Bot.
+1. **Remove static keys from the agent path.** Expose a hosted MCP endpoint with revocable, scoped OAuth grants so keys never land in prompts or traces.
+2. **Add a non-destructive demo path on the sign-in screen.** Let directory reviewers test every read and write tool without MFA, magic links, or mutating shared data.
+3. **Support OAuth Device Flow alongside browser redirects.** Make sure agents running in chat apps or terminals can sign in without falling back to pasted secrets.
+4. **Re-pin open marketplace PRs whenever auth changes.** Keep every pending directory submission aligned with your current onboarding flow.
 
-## What I'd check first
-
-If agents connect to your product, check three things before submitting it anywhere: whether an agent can connect without a static key, whether it can finish sign-in from wherever it runs, and whether a reviewer can try every tool without an account.
+Key hygiene also extends beyond OAuth. For teams thinking ahead on cryptography, [Post-Quantum Advice from X](https://grokbotpages.com/t/post-quantum-readiness-report/) collects the most-liked post-quantum recommendations on X and pairs each fix with a ready-to-run prompt.
