@@ -29,24 +29,6 @@
   </url>
   
   <url>
-    <loc>https://dannyshmueli.com/2014/02/10/2014-02-10-how-i-setup-this-blog-octorpress/</loc>
-    
-    <lastmod>2026-12-19</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://dannyshmueli.com/2014/02/11/2014-02-11-co-founder-equity-caclulator/</loc>
-    
-    <lastmod>2026-12-19</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://dannyshmueli.com/2014/02/08/2014-02-08-objc-refactoring-animation-code/</loc>
     
     <lastmod>2026-12-19</lastmod>
@@ -56,7 +38,25 @@
   </url>
   
   <url>
+    <loc>https://dannyshmueli.com/2014/02/10/2014-02-10-how-i-setup-this-blog-octorpress/</loc>
+    
+    <lastmod>2026-12-19</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://dannyshmueli.com/2014/02/16/2014-02-16-im-going-to-rails-tlv-2014/</loc>
+    
+    <lastmod>2026-12-19</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://dannyshmueli.com/2014/02/11/2014-02-11-co-founder-equity-caclulator/</loc>
     
     <lastmod>2026-12-19</lastmod>
     
@@ -119,15 +119,6 @@
   </url>
   
   <url>
-    <loc>https://dannyshmueli.com/2026/05/18/Hermes-Console-turns-Obsidian-into-my-agent-workspace/</loc>
-    
-    <lastmod>2026-12-19</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://dannyshmueli.com/2023/04/02/First-Chrome-Extension-Without-a-Single-Line-of-Code/</loc>
     
     <lastmod>2026-12-19</lastmod>
@@ -137,7 +128,7 @@
   </url>
   
   <url>
-    <loc>https://dannyshmueli.com/2026/10/09/How-I-Use-AI-Agents-at-Work-and-at-Home/</loc>
+    <loc>https://dannyshmueli.com/2026/05/18/Hermes-Console-turns-Obsidian-into-my-agent-workspace/</loc>
     
     <lastmod>2026-12-19</lastmod>
     
@@ -147,6 +138,15 @@
   
   <url>
     <loc>https://dannyshmueli.com/2026/01/10/How-I-Use-Claude-Code-to-Understand-and-Fix-Why-Users-Give-1-Star-Ratings/</loc>
+    
+    <lastmod>2026-12-19</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://dannyshmueli.com/2026/10/09/How-I-Use-AI-Agents-at-Work-and-at-Home/</loc>
     
     <lastmod>2026-12-19</lastmod>
     
@@ -298,6 +298,27 @@
   </url>
   
   <url>
+    <loc>https://dannyshmueli.com/tags/chrome-extension/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://dannyshmueli.com/tags/ChatGPT/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://dannyshmueli.com/tags/no-code/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://dannyshmueli.com/tags/hermes/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -326,41 +347,6 @@
   </url>
   
   <url>
-    <loc>https://dannyshmueli.com/tags/chrome-extension/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://dannyshmueli.com/tags/ChatGPT/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://dannyshmueli.com/tags/no-code/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://dannyshmueli.com/tags/product-management/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://dannyshmueli.com/tags/automation/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://dannyshmueli.com/tags/claude-code/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -375,7 +361,21 @@
   </url>
   
   <url>
+    <loc>https://dannyshmueli.com/tags/product-management/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://dannyshmueli.com/tags/analytics/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://dannyshmueli.com/tags/automation/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -538,7 +538,28 @@
   </url>
   
   <url>
+    <loc>https://dannyshmueli.com/categories/iOS/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://dannyshmueli.com/categories/blogging/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://dannyshmueli.com/categories/rails/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://dannyshmueli.com/categories/git/octopress/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -559,21 +580,7 @@
   </url>
   
   <url>
-    <loc>https://dannyshmueli.com/categories/git/octopress/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://dannyshmueli.com/categories/iOS/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://dannyshmueli.com/categories/rails/</loc>
+    <loc>https://dannyshmueli.com/categories/iOS/objective-c/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -601,7 +608,7 @@
   </url>
   
   <url>
-    <loc>https://dannyshmueli.com/categories/ios/xcode/</loc>
+    <loc>https://dannyshmueli.com/categories/rails/tel-aviv/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -615,7 +622,7 @@
   </url>
   
   <url>
-    <loc>https://dannyshmueli.com/categories/iOS/objective-c/</loc>
+    <loc>https://dannyshmueli.com/categories/ios/xcode/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -623,13 +630,6 @@
   
   <url>
     <loc>https://dannyshmueli.com/categories/LLM/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://dannyshmueli.com/categories/rails/tel-aviv/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -699,13 +699,6 @@
   </url>
   
   <url>
-    <loc>https://dannyshmueli.com/categories/AI/Tools/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://dannyshmueli.com/categories/cloud/DevOps/Cloudflare/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -734,13 +727,6 @@
   </url>
   
   <url>
-    <loc>https://dannyshmueli.com/categories/AI/Tools/OpenClaw/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://dannyshmueli.com/categories/cloud/DevOps/Cloudflare/GitHub-Actions/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -756,6 +742,20 @@
   
   <url>
     <loc>https://dannyshmueli.com/categories/cloud/DevOps/Cloudflare/GitHub-Actions/Product-Management/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://dannyshmueli.com/categories/AI/Tools/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://dannyshmueli.com/categories/AI/Tools/OpenClaw/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
