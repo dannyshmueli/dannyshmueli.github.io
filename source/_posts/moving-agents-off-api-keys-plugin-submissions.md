@@ -18,7 +18,7 @@ On December 11, [PostHog disclosed](https://posthog.com/blog/posthog-attack-dec-
 
 A leaked key costs the owner time and money: finding where it went, revoking it, replacing it everywhere it was pasted, and paying for whatever ran on it. On December 17 I moved Agent Analytics to MCP-only for agent connections. Agents connect at `https://mcp.agentanalytics.sh/mcp`, the person signs in with Google or GitHub and approves access, and the docs tell agents: "Do not ask me for an API key." Access comes as OAuth scopes the person grants, which can be revoked.
 
-I run Agent Analytics on Cloudflare. The hosted MCP server is a Worker that uses Cloudflare's Workers OAuth Provider for sign-in and grants, a D1 database for account data, Workers KV, and a SQLite Durable Object.
+I run Agent Analytics on Cloudflare, with the hosted MCP server handling OAuth sign-in and scoped grants.
 
 The implementation details are in [the technical post on the Agent Analytics blog](https://blog.agentanalytics.sh/blog/why-ai-agents-need-mcp-and-oauth/). What came next was getting Agent Analytics listed where agents and their users find tools.
 
@@ -42,7 +42,7 @@ I re-pinned it on December 17, and again on December 18 after the move to MCP-on
 
 Instinct talks to me over iMessage and has no browser callback of its own. For it I added OAuth 2.0 Device Flow. Instinct sends me a verification link and a short code, I approve on any browser, and Instinct keeps checking until I do.
 
-The first live test failed after I approved. The approval screen said success, but Instinct kept waiting. A pending check from another server had overwritten the approval, because the device records lived in Workers KV, which is eventually consistent. The fix moved them to SQLite storage in the Durable Object. After that, I connected Instinct and it worked.
+The first live test failed after I approved. The approval screen said success, but Instinct kept waiting. A pending check from another server had overwritten the approval because of an eventual-consistency race. After a fix, I connected Instinct and it worked.
 
 ## What submissions taught me
 
