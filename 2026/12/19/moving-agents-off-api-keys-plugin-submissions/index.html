@@ -29,7 +29,7 @@
 <meta property="og:description" content="After PostHog&#39;s December attack took 329 AI provider keys sent in plain text, I moved Agent Analytics agents to hosted MCP and scoped OAuth. Submitting to Muse, Grok Bot, and Instinct showed me what a">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-19T10:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-19T10:19:15.153Z">
+<meta property="article:modified_time" content="2026-12-19T10:24:16.471Z">
 <meta property="article:author" content="Danny Shmueli">
 <meta property="article:tag" content="ai-agents">
 <meta property="article:tag" content="product-management">
@@ -231,7 +231,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          123 words
+          117 words
         
       </span>
     
@@ -242,7 +242,7 @@
         
         
         
-          2 mins
+          1 mins
         
       </span>
     
@@ -286,7 +286,7 @@
                 
                 <p>On December 11, <a target="_blank" rel="noopener" href="https://posthog.com/blog/posthog-attack-dec-2026">PostHog disclosed</a> that an attacker got into its internal systems between December 6 and December 8 and took 329 third-party AI provider keys. The keys had been sent to PostHog in plain text, in LLM traces, AI chats, and SQL queries. PostHog worked with each provider to revoke the exposed keys.</p>
 <p>A leaked key costs the owner time and money: finding where it went, revoking it, replacing it everywhere it was pasted, and paying for whatever ran on it. On December 17 I moved Agent Analytics to MCP-only for agent connections. Agents connect at <code>https://mcp.agentanalytics.sh/mcp</code>, the person signs in with Google or GitHub and approves access, and the docs tell agents: “Do not ask me for an API key.” Access comes as OAuth scopes the person grants, which can be revoked.</p>
-<p>I run Agent Analytics on Cloudflare. The hosted MCP server is a Worker that uses Cloudflare’s Workers OAuth Provider for sign-in and grants, a D1 database for account data, Workers KV, and a SQLite Durable Object.</p>
+<p>I run Agent Analytics on Cloudflare, with the hosted MCP server handling OAuth sign-in and scoped grants.</p>
 <p>The implementation details are in <a target="_blank" rel="noopener" href="https://blog.agentanalytics.sh/blog/why-ai-agents-need-mcp-and-oauth/">the technical post on the Agent Analytics blog</a>. What came next was getting Agent Analytics listed where agents and their users find tools.</p>
 <!-- more -->
 
@@ -296,7 +296,7 @@
 <h2 id="Grok-Bot-keeping-a-listing-current-while-it-waits"><a href="#Grok-Bot-keeping-a-listing-current-while-it-waits" class="headerlink" title="Grok Bot: keeping a listing current while it waits"></a>Grok Bot: keeping a listing current while it waits</h2><p>My plugin listing for the xAI plugin marketplace, <a target="_blank" rel="noopener" href="https://github.com/xai-org/plugin-marketplace/pull/2331">pull request #2331</a>, has been open since November 29. A listing pins one commit of the plugin’s source repo, so every change to how agents connect means updating that pin.</p>
 <p>I re-pinned it on December 17, and again on December 18 after the move to MCP-only, because the earlier pinned commit still had CLI and REST setup steps. Each update meant syncing with the marketplace’s main branch and validating the catalog index. The PR is still waiting on review, with no maintainer comments yet.</p>
 <h2 id="Instinct-sign-in-from-a-chat-on-a-phone"><a href="#Instinct-sign-in-from-a-chat-on-a-phone" class="headerlink" title="Instinct: sign-in from a chat on a phone"></a>Instinct: sign-in from a chat on a phone</h2><p>Instinct talks to me over iMessage and has no browser callback of its own. For it I added OAuth 2.0 Device Flow. Instinct sends me a verification link and a short code, I approve on any browser, and Instinct keeps checking until I do.</p>
-<p>The first live test failed after I approved. The approval screen said success, but Instinct kept waiting. A pending check from another server had overwritten the approval, because the device records lived in Workers KV, which is eventually consistent. The fix moved them to SQLite storage in the Durable Object. After that, I connected Instinct and it worked.</p>
+<p>The first live test failed after I approved. The approval screen said success, but Instinct kept waiting. A pending check from another server had overwritten the approval because of an eventual-consistency race. After a fix, I connected Instinct and it worked.</p>
 <h2 id="What-submissions-taught-me"><a href="#What-submissions-taught-me" class="headerlink" title="What submissions taught me"></a>What submissions taught me</h2><p>Each submission and connection checked a different part of the same setup. Muse checked sign-in and whether a reviewer could try every tool. The Grok Bot listing checked that the pinned source matched the current way agents connect. Instinct checked whether sign-in works when the agent lives in a chat.</p>
 <p>When agents and reviewers are the users, the connection path, the scopes a person approves, and the demo data are part of the product. Getting them right saves setup time for users and review time for listings, and it keeps keys out of chats and traces, where a leak turns into cleanup.</p>
 <p>Key hygiene keeps going past OAuth. I keep a Grok Bot Page, <a target="_blank" rel="noopener" href="https://grokbotpages.com/t/post-quantum-readiness-report/">Post-Quantum Advice from X</a>, that ranks the most influential post-quantum recommendations on X by likes and pairs each fix with a copy prompt for Grok Bot.</p>
