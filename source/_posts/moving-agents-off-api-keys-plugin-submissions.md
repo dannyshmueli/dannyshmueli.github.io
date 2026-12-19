@@ -12,6 +12,9 @@ categories:
   - ai
   - product-management
 excerpt: "After PostHog's December attack took 329 AI provider keys sent in plain text, I moved Agent Analytics agents to hosted MCP and scoped OAuth. Submitting to Muse, Grok Bot, and Instinct showed me what agents and reviewers need from that setup."
+index_img: /img/moving-agents-off-api-keys-plugin-submissions/hero.jpg
+banner_img: /img/moving-agents-off-api-keys-plugin-submissions/hero.jpg
+og_img: /img/moving-agents-off-api-keys-plugin-submissions/hero.jpg
 ---
 
 On December 11, [PostHog disclosed](https://posthog.com/blog/posthog-attack-dec-2026) that an attacker got into its internal systems between December 6 and December 8 and took 329 third-party AI provider keys. The keys had been sent to PostHog in plain text, in LLM traces, AI chats, and SQL queries. PostHog worked with each provider to revoke the exposed keys.
@@ -23,6 +26,8 @@ I run Agent Analytics on Cloudflare, with the hosted MCP server handling OAuth s
 The implementation details are in [the technical post on the Agent Analytics blog](https://blog.agentanalytics.sh/blog/why-ai-agents-need-mcp-and-oauth/). What came next was getting Agent Analytics listed where agents and their users find tools.
 
 <!-- more -->
+
+![Moving agents off static API keys: Meta Muse, Grok Bot, and Instinct connecting through hosted MCP and scoped OAuth on Cloudflare to Agent Analytics' 39 MCP tools.](/img/moving-agents-off-api-keys-plugin-submissions/agent-auth-flow.jpg)
 
 ## Meta Muse: a reviewer who has to try every tool
 
