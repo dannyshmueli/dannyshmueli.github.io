@@ -60,16 +60,29 @@ function homepageGraph() {
   };
 }
 
+function frontMatterHasUpdated(raw) {
+  if (!raw) return false;
+  const text = String(raw);
+  const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!match) return false;
+  return /^updated:/m.test(match[1]);
+}
+
 function postGraph(page) {
   const permalink = absoluteUrl(page.permalink || page.path);
+  const datePublished = isoDate(page.date);
+  // page.updated falls back to file mtime unless front matter sets updated.
+  const dateModified = frontMatterHasUpdated(page.raw)
+    ? (isoDate(page.updated) || datePublished)
+    : datePublished;
   const data = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: page.title || '',
     url: permalink,
     mainEntityOfPage: permalink,
-    datePublished: isoDate(page.date),
-    dateModified: isoDate(page.updated || page.date),
+    datePublished: datePublished,
+    dateModified: dateModified,
     author: PERSON,
     publisher: PERSON
   };
